@@ -1,0 +1,46 @@
+<!-- <h2>Goals</h2>
+<p>{{message}}</p> -->
+
+<div class="row">
+    <!-- Add Goal Form -->
+    <div class="col-md-4">
+        <div class="card shadow p-3">
+            <h3><i class="bi bi-bullseye"></i> Add Goal</h3>
+            <form ng-submit="addGoal()">
+                <div class="mb-3">
+                    <label for="goalTitle">Goal Title</label>
+                    <input type="text" id="goalTitle" class="form-control" ng-model="newGoal.title" placeholder="Enter goal title" title="Goal Title" required>
+                </div>
+                <div class="mb-3">
+                    <label for="goalTarget">Target</label>
+                    <input type="number" id="goalTarget" class="form-control" ng-model="newGoal.target" placeholder="Enter target value" title="Target" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Add Goal</button>
+            </form>
+        </div>
+    </div>
+    <!-- Goal List -->
+    <div class="col-md-8">
+        <div class="card shadow p-3">
+            <h3>My Goals</h3>
+            <div class="card mb-3" ng-repeat="goal in goals">
+                <div class="card-body">
+                    <h4>{{goal.title}}</h4>
+                    <p> Progress {{goal.progress}}/{{goal.target}}</p>
+                    <!-- Progress Bar -->
+                    <div class="progress mb-3">
+                        <div class="progress-bar bg-success" role="progressbar" ng-style="{width: ((goal.progress/goal.target)*100) + '%'}">
+                            {{ ((goal.progress/goal.target)*100) | number:0 }}%
+                        </div>
+                    </div>
+                    <!-- Update Progress -->
+                    <label for="goalRange{{$index}}" class="form-label">Adjust progress</label>
+                    <input id="goalRange{{$index}}" type="range" min="0" max="{{goal.target}}" ng-model="goal.progress" ng-change="updateProgress(goal)" class="form-range" title="Adjust goal progress" placeholder="Adjust progress">
+                    <button class="btn btn-danger" ng-click="deleteGoal($index)">Delete</button>
+                </div>
+            </div>
+            <div class="alert alert-info" ng-if="goals.length==0">No Goals Added
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,52 @@
+<div class="text-center mb-5">
+    <h1 class="display-4">Habit & Goal Tracker</h1>
+    <p class="lead">Build Better Habits Every Day</p>
+</div>
+<div class="row g-4">
+    <div class="col-md-3">
+        <div class="card dashboard-card bg-primary text-white text-center">
+            <div class="card-body">
+                <h5>Total Habits</h5>
+                <h1>{{totalHabits}}</h1>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card dashboard-card bg-success text-white text-center">
+            <div class="card-body">
+                <h5>Completed</h5>
+                <h1>{{completedHabits}}</h1>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card dashboard-card bg-warning text-dark text-center">
+            <div class="card-body">
+                <h5>Pending</h5>
+                <h1>{{pendingHabits}}</h1>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card dashboard-card bg-info text-white text-center">
+            <div class="card-body">
+                <h5>Goals</h5>
+                <h1>{{goals.length}}</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<br>
+<div class="card shadow p-4">
+    <h3>Overall Goal Progress</h3>
+    <div class="progress">
+        <div class="progress-bar bg-success" ng-style="{ width: totalGoalProgress() + '%' }">
+            {{totalGoalProgress()}}%
+        </div>
+    </div>
+</div>
+<br>
+<div class="card shadow p-4">
+    <h3>Today's Motivation</h3>
+    <blockquote class="blockquote">"{{todayQuote}}"</blockquote>
+</div>

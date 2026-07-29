@@ -1,0 +1,80 @@
+<!-- <h2>Habits</h2>
+<p>{{message}}</p> -->
+
+<div class="row">
+    <!-- Add Habit Form -->
+    <div class="col-md-4">
+        <div class="card shadow p-3">
+            <h3 class="mb-3">
+                <i class="bi bi-plus-circle"></i>
+                Add Habit
+            </h3>
+            <form ng-submit="addHabit()">
+                <div class="mb-3">
+                    <label>Habit Name</label>
+                    <input type="text" class="form-control" ng-model="newHabit.name" required placeholder="Enter your habit">
+                </div>
+                <div class="mb-3">
+                    <label for="habitCategory">Category</label>
+                    <select id="habitCategory" class="form-select" ng-model="newHabit.category">
+                        <option>Health</option>
+                        <option>Fitness</option>
+                        <option>Study</option>
+                        <option>Personal</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label for="habitPriority">Priority</label>
+                    <select id="habitPriority" class="form-select" ng-model="newHabit.priority">
+                        <option>High</option>
+                        <option>Medium</option>
+                        <option>Low</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary w-100" ng-if="editIndex==-1">Add Habit</button>
+                <button type="button" class="btn btn-success w-100" ng-if="editIndex!=-1" ng-click="updateHabit()">Update Habit</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Habit List -->
+    <div class="col-md-8">
+        <div class="card shadow p-3">
+            <h3>Habit List</h3>
+            <input type="text" class="form-control mb-3" placeholder="Search Habit..." ng-model="searchHabit">
+            <div class="card mb-3" ng-repeat="habit in habits | filter:searchHabit">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h4>{{habit.name}}</h4>
+                            <p>Category :
+                            <span class="badge bg-info">{{habit.category}}</span>
+                            </p>
+                            <p>Priority :
+                                <span class="badge" ng-class="{'bg-danger':habit.priority=='High', 'bg-warning text-dark':habit.priority=='Medium', 'bg-success':habit.priority=='Low'}">
+                                {{habit.priority}}
+                                </span>
+                            </p>
+                            <p>
+                                Status :
+                                <span class="badge" ng-class="habit.completed ? 'bg-success':'bg-secondary'">
+                                {{habit.completed ? 'Completed':'Pending'}}
+                                </span>
+                            </p>
+                        </div>
+                        <div>
+                            <button class="btn btn-success mb-2" ng-click="toggleStatus(habit)">
+                            {{habit.completed?'Undo':'Complete'}}
+                            </button>
+                            <br>
+                            <button class="btn btn-warning mb-2" ng-click="editHabit($index)">Edit</button>
+                            <br>
+                            <button class="btn btn-danger" ng-click="deleteHabit($index)">Delete</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="alert alert-info" ng-if="habits.length==0"> No Habits Added.</div>
+        </div>
+    </div>
+</div>
